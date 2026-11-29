@@ -400,7 +400,7 @@ body.role-staff [title="Delete"],body.role-staff [title="Supprimer"],body.role-s
     <a data-view="monthly"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span> <span data-i18n="Monthly Billing">Monthly Billing</span></a>
     <a data-view="settings"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> <span data-i18n="Settings">Settings</span></a>
   </nav>
-  <div style="padding:8px 20px;font-size:10px;color:#64748b;letter-spacing:.3px" data-i18n="build 2026-11-29.10">build 2026-10-28.2</div>
+  <div style="padding:8px 20px;font-size:10px;color:#64748b;letter-spacing:.3px" data-i18n="build 2026-11-29.11">build 2026-10-28.2</div>
   <div class="sb-footer" id="sb-footer"></div>
 </div>
 
@@ -4006,7 +4006,6 @@ function docCSS(){return `
   .doc.st-premium{--pm-ink:#23272f}
   .doc.st-premium .doc-top{flex-direction:row-reverse;align-items:center;border-bottom:1px solid var(--brand);padding-bottom:22px;margin-bottom:30px}
   .doc.st-premium .co-logo{display:flex;align-items:center;justify-content:flex-end}
-  .doc.st-premium .co-logo img{max-height:84px!important;max-width:270px!important;height:auto}
   .doc.st-premium .doc-title-block{text-align:left}
   .doc.st-premium .doc-typename{color:var(--pm-ink);font-weight:300;letter-spacing:5px;font-size:28px;margin-bottom:8px;line-height:1}
   .doc.st-premium .doc-num{font-weight:600;font-size:12.5px;color:var(--brand);letter-spacing:1px}
@@ -4312,7 +4311,8 @@ function docBody(doc,s){
           const nameEl=`<div class="co-name${wrap}" style="font-size:${size}px;letter-spacing:${track}">${esc(co)}</div>`;
 
           if(!logo || mode==='name') return `<div class="co-lockup-plain">${nameEl}${tag}</div>`;
-          const img=`<img src="${logo}" alt="${esc(co)}" style="${logoDims(s, mode==='logo_name'?'row':'solo')}">`;
+          const PM={std:[84,270],md:[100,300],lg:[116,330],xl:[132,360]}[s.logoSize]||[84,270];
+          const img=`<img src="${logo}" alt="${esc(co)}" style="${DS.prem?'max-height:'+(mode==='logo_name'?Math.round(PM[0]*.8):PM[0])+'px;max-width:'+PM[1]+'px':logoDims(s, mode==='logo_name'?'row':'solo')}">`;
           if(mode==='logo_name') return `<div class="co-logo-row">${img}<div class="co-lockup">${nameEl}${tag}</div></div>`;
           return tag ? `<div>${img}${tag}</div>` : img;
         })()}
@@ -8288,9 +8288,40 @@ function importBackup(input){
   reader.readAsText(file);
 }
 
+// Trim white / transparent margins around an uploaded logo so its real size counts on documents.
+// Returns the original file when nothing needs trimming or on any error (SVG is left untouched).
+async function trimLogoFile(f){
+  try{
+    if(!/^image\/(png|jpe?g|webp)$/i.test(f.type||''))return f;
+    const url=URL.createObjectURL(f);
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url;});
+    URL.revokeObjectURL(url);
+    const W=img.naturalWidth,H=img.naturalHeight;if(!W||!H)return f;
+    const c=document.createElement('canvas');c.width=W;c.height=H;
+    const x=c.getContext('2d');x.drawImage(img,0,0);
+    const d=x.getImageData(0,0,W,H).data;
+    let t=H,l=W,b=-1,r=-1;
+    for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++){
+      const k=(y*W+xx)*4,a=d[k+3];
+      if(a>16&&!(d[k]>244&&d[k+1]>244&&d[k+2]>244)){if(y<t)t=y;if(y>b)b=y;if(xx<l)l=xx;if(xx>r)r=xx;}
+    }
+    if(r<0)return f;
+    const cw=r-l+1,ch=b-t+1;
+    if(cw*ch>W*H*0.85)return f;               // hardly any margin: keep as is
+    const pad=Math.round(Math.max(cw,ch)*0.02);
+    const sx=Math.max(0,l-pad),sy=Math.max(0,t-pad),sw=Math.min(W,r+pad+1)-sx,sh=Math.min(H,b+pad+1)-sy;
+    const scale=Math.min(1,1600/sw);
+    const o=document.createElement('canvas');o.width=Math.round(sw*scale);o.height=Math.round(sh*scale);
+    o.getContext('2d').drawImage(c,sx,sy,sw,sh,0,0,o.width,o.height);
+    const blob=await new Promise(res=>o.toBlob(res,'image/png'));
+    if(!blob)return f;
+    return new File([blob],(f.name||'logo').replace(/\.\w+$/,'')+'.png',{type:'image/png'});
+  }catch(e){console.warn('logo trim',e);return f;}
+}
 async function uploadLogo(input){
-  const f=input.files[0];if(!f)return;
+  let f=input.files[0];if(!f)return;
   if(f.size>3*1024*1024){alert(UT('Image is too large (max 3 MB).'));return;}
+  f=await trimLogoFile(f);
   const sb=Cloud.getSb(); const ws=Cloud.getWorkspace();
   if(!sb||!ws){
     // Zonder cloud terugvallen op de oude manier, anders kan niemand offline een logo zetten.
