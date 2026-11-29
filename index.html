@@ -400,7 +400,7 @@ body.role-staff [title="Delete"],body.role-staff [title="Supprimer"],body.role-s
     <a data-view="monthly"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span> <span data-i18n="Monthly Billing">Monthly Billing</span></a>
     <a data-view="settings"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> <span data-i18n="Settings">Settings</span></a>
   </nav>
-  <div style="padding:8px 20px;font-size:10px;color:#64748b;letter-spacing:.3px" data-i18n="build 2026-11-29.9">build 2026-10-28.2</div>
+  <div style="padding:8px 20px;font-size:10px;color:#64748b;letter-spacing:.3px" data-i18n="build 2026-11-29.10">build 2026-10-28.2</div>
   <div class="sb-footer" id="sb-footer"></div>
 </div>
 
@@ -4004,7 +4004,9 @@ function docCSS(){return `
 
   /* ══ DOCUMENT STYLE: PREMIUM ══ title left / logo right, facts row, open table, accent lines; graphite ink + brand accent */
   .doc.st-premium{--pm-ink:#23272f}
-  .doc.st-premium .doc-top{flex-direction:row-reverse;align-items:flex-end;border-bottom:1px solid var(--brand);padding-bottom:22px;margin-bottom:30px}
+  .doc.st-premium .doc-top{flex-direction:row-reverse;align-items:center;border-bottom:1px solid var(--brand);padding-bottom:22px;margin-bottom:30px}
+  .doc.st-premium .co-logo{display:flex;align-items:center;justify-content:flex-end}
+  .doc.st-premium .co-logo img{max-height:84px!important;max-width:270px!important;height:auto}
   .doc.st-premium .doc-title-block{text-align:left}
   .doc.st-premium .doc-typename{color:var(--pm-ink);font-weight:300;letter-spacing:5px;font-size:28px;margin-bottom:8px;line-height:1}
   .doc.st-premium .doc-num{font-weight:600;font-size:12.5px;color:var(--brand);letter-spacing:1px}
