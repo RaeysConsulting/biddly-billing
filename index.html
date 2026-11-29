@@ -400,7 +400,7 @@ body.role-staff [title="Delete"],body.role-staff [title="Supprimer"],body.role-s
     <a data-view="monthly"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span> <span data-i18n="Monthly Billing">Monthly Billing</span></a>
     <a data-view="settings"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> <span data-i18n="Settings">Settings</span></a>
   </nav>
-  <div style="padding:8px 20px;font-size:10px;color:#64748b;letter-spacing:.3px" data-i18n="build 2026-11-29.2">build 2026-10-28.2</div>
+  <div style="padding:8px 20px;font-size:10px;color:#64748b;letter-spacing:.3px" data-i18n="build 2026-11-29.9">build 2026-10-28.2</div>
   <div class="sb-footer" id="sb-footer"></div>
 </div>
 
@@ -1657,6 +1657,14 @@ const UI_I18N={
   'when they have one; other amounts are converted at the exchange rate. Choose Cancel to keep the numbers unchanged.':{fr:"s'ils en ont un ; les autres montants sont convertis au taux de change. Choisissez Annuler pour garder les chiffres tels quels.",nl:'als ze die hebben; andere bedragen worden omgerekend aan de wisselkoers. Kies Annuleren om de cijfers ongewijzigd te laten.'},
   'No price in':{fr:'Pas de prix en',nl:'Geen prijs in'},
   'converted from':{fr:'converti depuis',nl:'omgerekend vanuit'},
+  'Document style':{fr:'Style des documents',nl:'Documentstijl'},
+  'Classic':{fr:'Classique',nl:'Klassiek'},
+  'Corporate':{fr:'Corporate',nl:'Corporate'},
+  'Brand colour':{fr:'Couleur de la marque',nl:'Huisstijlkleur'},
+  'Per company. Classic is the current Biddly layout. Elegant is a refined classic layout with serif type and fine lines; Corporate and Executive use stronger colour blocks.':{fr:"Par société. Classique est la mise en page Biddly actuelle. Élégant est une mise en page classique et raffinée, avec une police à empattements et des filets fins ; Corporate et Executive utilisent des aplats de couleur plus marqués.",nl:'Per bedrijf. Klassiek is de huidige Biddly-opmaak. Elegant is een verfijnde, klassieke opmaak met schreefletter en fijne lijnen; Corporate en Executive werken met sterkere kleurvlakken.'},
+  'Executive':{fr:'Executive',nl:'Executive'},
+  'Elegant':{fr:'Élégant',nl:'Elegant'},
+  'Premium':{fr:'Premium',nl:'Premium'},
   'Price in EUR':{fr:'Prix en EUR',nl:'Prijs in EUR'},
   'Price in MAD':{fr:'Prix en MAD',nl:'Prijs in MAD'},
   'Price in AED':{fr:'Prix en AED',nl:'Prijs in AED'},
@@ -3901,6 +3909,133 @@ function docCSS(){return `
   .doc-footer::before{display:none}
   .ft-col .ft-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:#4b5563;margin-bottom:7px}
   .ft-col p{font-size:10.5px;color:#374151;line-height:1.9}
+
+  /* ══ DOCUMENT STYLE: CORPORATE ══ (per company; colours via --brand vars set on .doc) */
+  .doc.st-corporate .st-bar{height:7px;background:var(--brand);border-radius:2px;margin-bottom:26px}
+  .doc.st-corporate .doc-top{border-bottom:none;padding-bottom:6px;margin-bottom:26px;align-items:center}
+  .doc.st-corporate .doc-typename{color:var(--brand);font-weight:300;font-size:30px;letter-spacing:5px;margin-bottom:8px;line-height:1}
+  .doc.st-corporate .doc-num{font-size:13px;font-weight:700;color:#475569;letter-spacing:.6px}
+  .doc.st-corporate .doc-num::before{content:'Nº ';color:#94a3b8;font-weight:600}
+  .doc.st-corporate .doc-meta-row{background:var(--brand-tint);border-left:4px solid var(--brand);border-radius:0 8px 8px 0;padding:20px 22px;gap:36px;margin-bottom:30px}
+  .doc.st-corporate .section-label{color:var(--brand);letter-spacing:1.6px}
+  .doc.st-corporate .client-name{color:var(--brand-ink)}
+  .doc.st-corporate .details-table tr{border-bottom:1px solid var(--brand-line)}
+  .doc.st-corporate .details-table tr:last-child{border-bottom:none}
+  .doc.st-corporate .items-tbl thead th{background:var(--brand)}
+  .doc.st-corporate .items-tbl thead th:first-child{border-top-left-radius:6px}
+  .doc.st-corporate .items-tbl thead th:last-child{border-top-right-radius:6px}
+  .doc.st-corporate .items-tbl tbody tr:nth-child(even) td{background:var(--brand-tint)}
+  .doc.st-corporate .items-tbl tbody td{border-bottom:1px solid var(--brand-line)}
+  .doc.st-corporate .items-tbl{border-bottom:2px solid var(--brand)}
+  .doc.st-corporate .t-row{border-bottom:1px solid var(--brand-line)}
+  .doc.st-corporate .t-grand{background:var(--brand);border-radius:6px;gap:18px}
+  .doc.st-corporate .t-grand .v{white-space:nowrap}
+  .doc.st-corporate .notes-box{border:none;border-left:3px solid var(--brand);background:var(--brand-tint);border-radius:0 6px 6px 0}
+  .doc.st-corporate .notes-lbl,.doc.st-corporate .pay-title{color:var(--brand)}
+  .doc.st-corporate .pay-box{border-color:var(--brand-line);background:var(--brand-tint)}
+  .doc.st-corporate .doc-footer{border-top:3px solid var(--brand);padding-top:16px}
+  .doc.st-corporate .ft-col .ft-label{color:var(--brand)}
+
+  /* ══ DOCUMENT STYLE: EXECUTIVE ══ dark header band, key-figure strip, open table, colour footer band */
+  .doc.st-executive .doc-top{background:var(--brand);color:#fff;border:none;margin:0;padding:26px 30px;border-radius:4px 4px 0 0;align-items:center}
+  .doc.st-executive .co-name,.doc.st-executive .co-tagline{color:#fff}
+  .doc.st-executive .doc-typename{color:rgba(255,255,255,.72);font-size:11px;font-weight:600;letter-spacing:4px;margin-bottom:8px}
+  .doc.st-executive .doc-num{color:#fff;font-size:24px;font-weight:300;letter-spacing:.5px}
+  .doc.st-executive .ex-strip{display:flex;background:var(--brand-tint);border-radius:0 0 4px 4px;margin-bottom:34px}
+  .doc.st-executive .ex-cell{flex:1;padding:14px 18px;border-right:1px solid var(--brand-line)}
+  .doc.st-executive .ex-cell:last-child{border-right:none;flex:1.5;text-align:right}
+  .doc.st-executive .ex-k{font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;color:#64748b;margin-bottom:5px}
+  .doc.st-executive .ex-v{font-size:13px;font-weight:700;color:var(--brand-ink);white-space:nowrap}
+  .doc.st-executive .ex-cell:last-child .ex-v{font-size:19px;font-weight:800;color:var(--brand)}
+  .doc.st-executive .doc-meta-row{grid-template-columns:1fr;margin-bottom:26px}
+  .doc.st-executive .doc-meta-row>div:nth-child(2){display:none}
+  .doc.st-executive .section-label{color:var(--brand);letter-spacing:1.8px}
+  .doc.st-executive .client-name{font-size:17px;color:var(--brand-ink)}
+  .doc.st-executive .client-info{line-height:1.75}
+  .doc.st-executive .items-tbl thead th{background:transparent;color:var(--brand);border-bottom:2px solid var(--brand);padding:10px 12px;font-size:8.5px;letter-spacing:1.3px}
+  .doc.st-executive .items-tbl tbody tr:nth-child(even) td{background:transparent}
+  .doc.st-executive .items-tbl tbody td{padding:14px 12px;border-bottom:1px solid #e2e8f0}
+  .doc.st-executive .items-tbl tbody td:first-child{font-weight:600;color:#0f172a}
+  .doc.st-executive .items-tbl tbody tr:last-child td{border-bottom:1px solid #e2e8f0}
+  .doc.st-executive .t-row{border-bottom:none;padding:5px 0}
+  .doc.st-executive .t-grand{background:transparent;border-radius:0;border-top:2px solid var(--brand);padding:12px 0 0;margin-top:8px;gap:18px}
+  .doc.st-executive .t-grand .k{color:var(--brand)}
+  .doc.st-executive .t-grand .v{color:var(--brand);font-size:22px;white-space:nowrap}
+  .doc.st-executive .notes-box,.doc.st-executive .pay-box{background:transparent;border:none;border-top:1px solid #e2e8f0;border-radius:0;padding:14px 0 4px}
+  .doc.st-executive .notes-lbl,.doc.st-executive .pay-title{color:var(--brand)}
+  .doc.st-executive .doc-footer{background:var(--brand);border:none;border-radius:4px;padding:18px 24px}
+  .doc.st-executive .ft-col .ft-label{color:#fff}
+  .doc.st-executive .ft-col p{color:rgba(255,255,255,.78)}
+
+  /* ══ DOCUMENT STYLE: ELEGANT ══ classic letterhead: serif type, hairlines, no colour blocks */
+  .doc.st-elegant,.doc.st-elegant div,.doc.st-elegant td,.doc.st-elegant th,.doc.st-elegant p,.doc.st-elegant span{font-family:Georgia,'Times New Roman',Times,serif}
+  .doc.st-elegant{color:#1f2937}
+  .doc.st-elegant .doc-top{border-bottom:none;padding-bottom:18px;margin-bottom:0;align-items:flex-end}
+  .doc.st-elegant .el-rule{border-top:1.5px solid var(--brand);border-bottom:.5px solid var(--brand);height:3px;margin-bottom:34px}
+  .doc.st-elegant .doc-typename{color:var(--brand);font-weight:400;font-size:24px;letter-spacing:6px;margin-bottom:6px}
+  .doc.st-elegant .doc-num{font-size:12.5px;font-weight:400;color:#4b5563;letter-spacing:1.5px;font-style:italic}
+  .doc.st-elegant .section-label{font-weight:400;font-size:9.5px;letter-spacing:2.4px;color:var(--brand);margin-bottom:10px}
+  .doc.st-elegant .client-name{font-size:16px;font-weight:700;color:#111827;letter-spacing:0}
+  .doc.st-elegant .client-info{font-size:12px;color:#374151;line-height:1.8}
+  .doc.st-elegant .details-table tr{border-bottom:.5px solid #d6d9de}
+  .doc.st-elegant .details-table tr:last-child{border-bottom:none}
+  .doc.st-elegant .details-table td{font-size:12px;padding:5px 0}
+  .doc.st-elegant .details-table td:first-child{color:#6b7280;font-style:italic}
+  .doc.st-elegant .details-table td:last-child{font-weight:400;color:#111827}
+  .doc.st-elegant .doc-meta-row{margin-bottom:36px}
+  .doc.st-elegant .items-tbl{border-top:1.5px solid var(--brand);border-bottom:1px solid var(--brand)}
+  .doc.st-elegant .items-tbl thead th{background:transparent;color:var(--brand);font-weight:400;font-size:9px;letter-spacing:1.3px;padding:10px 10px;border-bottom:.5px solid var(--brand);white-space:nowrap}
+  .doc.st-elegant .items-tbl tbody tr:nth-child(even) td{background:transparent}
+  .doc.st-elegant .items-tbl tbody td{font-size:12.5px;padding:13px 12px;border-bottom:.5px solid #e1e4e8;color:#374151}
+  .doc.st-elegant .items-tbl tbody td:first-child{font-weight:400;color:#111827}
+  .doc.st-elegant .items-tbl tbody tr:last-child td{border-bottom:none}
+  .doc.st-elegant .t-row{border-bottom:.5px solid #e1e4e8;font-size:12.5px}
+  .doc.st-elegant .t-row .k{font-style:italic;color:#6b7280}
+  .doc.st-elegant .t-row .v{font-weight:400;color:#111827}
+  .doc.st-elegant .t-grand{background:transparent;border-radius:0;padding:11px 0 0;margin-top:10px;border-top:3px double var(--brand);gap:18px}
+  .doc.st-elegant .t-grand .k{color:var(--brand);font-weight:400;letter-spacing:2px;font-size:11px}
+  .doc.st-elegant .t-grand .v{color:#111827;font-weight:700;font-size:19px;letter-spacing:0;white-space:nowrap}
+  .doc.st-elegant .notes-box,.doc.st-elegant .pay-box{background:transparent;border:none;border-radius:0;padding:4px 0;margin-bottom:18px}
+  .doc.st-elegant .notes-lbl,.doc.st-elegant .pay-title{color:var(--brand);font-weight:400;letter-spacing:2.2px}
+  .doc.st-elegant .notes-txt,.doc.st-elegant .pay-row{font-size:12px}
+  .doc.st-elegant .doc-footer{border-top:.5px solid var(--brand);padding-top:14px;text-align:center}
+  .doc.st-elegant .ft-col .ft-label{color:var(--brand);font-weight:400;letter-spacing:1.8px}
+  .doc.st-elegant .ft-col p{font-size:10px;color:#6b7280;line-height:1.75}
+
+  /* ══ DOCUMENT STYLE: PREMIUM ══ title left / logo right, facts row, open table, accent lines; graphite ink + brand accent */
+  .doc.st-premium{--pm-ink:#23272f}
+  .doc.st-premium .doc-top{flex-direction:row-reverse;align-items:flex-end;border-bottom:1px solid var(--brand);padding-bottom:22px;margin-bottom:30px}
+  .doc.st-premium .doc-title-block{text-align:left}
+  .doc.st-premium .doc-typename{color:var(--pm-ink);font-weight:300;letter-spacing:5px;font-size:28px;margin-bottom:8px;line-height:1}
+  .doc.st-premium .doc-num{font-weight:600;font-size:12.5px;color:var(--brand);letter-spacing:1px}
+  .doc.st-premium .section-label{color:var(--brand)}
+  .doc.st-premium .client-name{color:var(--pm-ink)}
+  .doc.st-premium .details-table tr.dt-num{display:none}
+  .doc.st-premium .doc-meta-row{grid-template-columns:1fr auto;gap:30px}
+  .doc.st-premium .doc-meta-row>div:nth-child(2)>.section-label{visibility:hidden}
+  .doc.st-premium .details-table tbody{display:flex;justify-content:flex-end;gap:28px}
+  .doc.st-premium .details-table tr{display:flex;flex-direction:column;align-items:flex-end;border:none}
+  .doc.st-premium .details-table td{padding:0;width:auto!important}
+  .doc.st-premium .details-table td:first-child{font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:#8a8f98;margin-bottom:5px}
+  .doc.st-premium .details-table td:last-child{font-size:12.5px;color:var(--pm-ink);white-space:nowrap}
+  .doc.st-premium .items-tbl thead th{background:transparent;color:var(--pm-ink);border-bottom:2px solid var(--pm-ink);padding:9px 12px}
+  .doc.st-premium .items-tbl tbody tr:nth-child(even) td{background:transparent}
+  .doc.st-premium .items-tbl tbody td{border-bottom:1px solid #e7e5e1;padding:13px 12px}
+  .doc.st-premium .items-tbl tbody tr:last-child td{border-bottom:1px solid #e7e5e1}
+  .doc.st-premium .t-row{border-bottom:1px solid #eeece8}
+  .doc.st-premium .t-grand{background:transparent;border-radius:0;border-top:2px solid var(--brand);padding:12px 0 0;margin-top:8px;gap:18px}
+  .doc.st-premium .t-grand .k{color:var(--brand)}
+  .doc.st-premium .t-grand .v{color:var(--pm-ink);white-space:nowrap;font-size:21px}
+  .doc.st-premium .pay-amt-same{display:none}
+  .doc.st-premium .notes-box,.doc.st-premium .pay-box{border:none;border-left:2px solid var(--brand);border-radius:0;background:transparent;padding:3px 0 3px 14px}
+  .doc.st-premium .notes-lbl,.doc.st-premium .pay-title{color:var(--brand)}
+  .doc.st-premium .pm-hide{display:none}
+  .doc.st-premium .doc-footer{display:flex;gap:0;background:#f7f5f1;border-top:2px solid var(--brand);padding:18px 0 16px;text-align:left}
+  .doc.st-premium .doc-footer .ft-col{flex:1;padding:0 20px;border-left:1px solid #e3dccf}
+  .doc.st-premium .doc-footer .ft-col:first-child{border-left:none;flex:1.25}
+  .doc.st-premium .doc-footer .ft-pay{flex:1.25}
+  .doc.st-premium .ft-col .ft-label{color:var(--brand)}
+  .doc.st-premium .ft-col p{color:#4b4f57;font-size:10px;line-height:1.85}
 `;}
 
 // ════════════════════════════════════════════════════════════
@@ -4089,6 +4224,24 @@ function amountInWordsLang(total,cur,lang){
   return (neg?(lang==='fr'?'Moins ':'Min '):'')+txt;
 }
 
+// Document style per company: 'classic' (default) or 'corporate' with a brand colour
+const DOC_STYLES=[['classic','Classic'],['premium','Premium'],['elegant','Elegant'],['corporate','Corporate'],['executive','Executive']];
+function hexMix(hex,withHex,t){
+  const h=x=>{x=String(x||'').replace('#','');if(x.length===3)x=x.split('').map(c=>c+c).join('');return [0,2,4].map(i=>parseInt(x.substr(i,2),16)||0);};
+  const a=h(hex),b=h(withHex);
+  return '#'+a.map((v,i)=>Math.round(v*(1-t)+b[i]*t).toString(16).padStart(2,'0')).join('');
+}
+function validHex(c){return /^#?[0-9a-fA-F]{6}$/.test(String(c||''))?(String(c)[0]==='#'?c:'#'+c):null;}
+function docStyleAttrs(s){
+  const st=(s&&['corporate','executive','elegant','premium'].includes(s.docStyle))?s.docStyle:'classic';
+  if(st==='classic')return {cls:'',style:'',bar:'',exec:false,prem:false};
+  const b=validHex(s.docColor)||'#053b79';
+  const vars='--brand:'+b+';--brand-tint:'+hexMix(b,'#ffffff',.94)+';--brand-line:'+hexMix(b,'#ffffff',.82)+';--brand-ink:'+hexMix(b,'#000000',.25)+';';
+  if(st==='premium')return {cls:' st-premium',style:vars,bar:'',exec:false,rule:'',prem:true};
+  if(st==='executive')return {cls:' st-executive',style:vars,bar:'',exec:true,rule:''};
+  if(st==='elegant')return {cls:' st-elegant',style:vars,bar:'',exec:false,rule:'<div class="el-rule"></div>'};
+  return {cls:' st-corporate',style:vars,bar:'<div class="st-bar"></div>',exec:false};
+}
 function docBody(doc,s){
   const logo=getLogo();
   const lang=docLangFor(doc);
@@ -4127,8 +4280,9 @@ function docBody(doc,s){
   const gross=(doc.items||[]).reduce((t,it)=>t+it.qty*it.price,0);
   const discAmt=doc.discAmt!=null?doc.discAmt:(gross-(doc.subtotal!=null?doc.subtotal:gross));
 
+  const DS=docStyleAttrs(s);
   return `
-  <div class="doc" style="position:relative;">
+  <div class="doc${DS.cls}" style="position:relative;${DS.style}">${DS.bar}
     ${doc.type==='proforma'?`<div style="position:absolute;top:42%;left:50%;transform:translate(-50%,-50%) rotate(-28deg);font-size:96px;font-weight:900;color:rgba(148,163,184,.14);letter-spacing:10px;white-space:nowrap;pointer-events:none;z-index:0;">PROFORMA</div>`:''}
     <!-- TOP -->
     <div class="doc-top">
@@ -4166,7 +4320,14 @@ function docBody(doc,s){
         <div style="font-size:10px;font-weight:800;letter-spacing:1.6px;color:#6b7280;margin:-2px 0 7px">${typeLegal}</div>`:''}
         <div class="doc-num">${doc.number}</div>
       </div>
-    </div>
+    </div>${DS.rule||''}${DS.exec?`
+    <div class="ex-strip">
+      <div class="ex-cell"><div class="ex-k">${L.date}</div><div class="ex-v">${fmtDate(doc.date)}</div></div>${isAe&&doc.supplyDate&&doc.supplyDate!==doc.date?`
+      <div class="ex-cell"><div class="ex-k">${L.supplyDate}</div><div class="ex-v">${fmtDate(doc.supplyDate)}</div></div>`:''}${doc.type==='credit'&&doc.creditFor?`
+      <div class="ex-cell"><div class="ex-k">${L.refInvoice}</div><div class="ex-v">${esc(doc.creditFor)}</div></div>`:''}
+      <div class="ex-cell"><div class="ex-k">${dueLbl}</div><div class="ex-v">${fmtDate(doc.dueDate)}</div></div>
+      <div class="ex-cell"><div class="ex-k">${doc.type==='invoice'?L.grand.invoice:doc.type==='credit'?L.grand.credit:L.grand.other}</div><div class="ex-v">${doc.type==='credit'?'−':''}${NN(doc.total,cur)}</div></div>
+    </div>`:''}
 
     <!-- META -->
     <div class="doc-meta-row">
@@ -4182,7 +4343,7 @@ function docBody(doc,s){
       <div>
         <div class="section-label" style="text-align:right">${L.details}</div>
         <table class="details-table">
-          <tr><td>${L.numLbl[doc.type]||L.numLbl.quote}</td><td>${doc.number}</td></tr>
+          <tr class="dt-num"><td>${L.numLbl[doc.type]||L.numLbl.quote}</td><td>${doc.number}</td></tr>
           ${doc.type==='credit'&&doc.creditFor?`<tr><td>${L.refInvoice}</td><td>${esc(doc.creditFor)}</td></tr>`:''}
           <tr><td>${L.date}</td><td>${fmtDate(doc.date)}</td></tr>${isAe&&doc.supplyDate&&doc.supplyDate!==doc.date?`
           <tr><td>${L.supplyDate}</td><td>${fmtDate(doc.supplyDate)}</td></tr>`:''}
@@ -4252,7 +4413,7 @@ function docBody(doc,s){
     })()}
 
     ${doc.type==='invoice'?`
-    <div class="pay-box">
+    <div class="pay-box${DS.prem&&!showPayQr?' pm-hide':''}">
       <div>
         <div class="pay-title">${L.payment}</div>
         ${isMa?`
@@ -4268,7 +4429,7 @@ function docBody(doc,s){
         <div class="pay-row"><b>${L.structured}:</b> ${esc(payRef)}</div>
         ${s.iban?`<div class="pay-row"><b>IBAN:</b> ${esc(s.iban)}</div>`:''}
         ${s.swift?`<div class="pay-row"><b>BIC:</b> ${esc(s.swift)}</div>`:''}`}
-        <div class="pay-row"><b>${L.amount}:</b> ${NN(balanceOf(doc)>0?balanceOf(doc):doc.total,cur)}</div>
+        <div class="pay-row${!(balanceOf(doc)>0&&balanceOf(doc)<doc.total)?' pay-amt-same':''}"><b>${L.amount}:</b> ${NN(balanceOf(doc)>0?balanceOf(doc):doc.total,cur)}</div>
       </div>
       ${(isMa||isAe)?'':(showPayQr?`<img class="pay-qr" src="${qrSrc}" alt="Payment QR code">`:`<div style="font-size:10.5px;color:#6b7280;text-align:center;border:1px dashed #cbd5e1;border-radius:6px;padding:18px 8px;">${L.qrHint}</div>`)}
     </div>`:''}
@@ -4294,9 +4455,9 @@ function docBody(doc,s){
         <div class="ft-label">${L.contact}</div>
         <p>${s.email}<br>${s.website}</p>
       </div>
-      <div class="ft-col">
+      <div class="ft-col ft-pay">
         <div class="ft-label">${L.payDetails}</div>
-        <p>${isMa?`${s.bank}${s.rib?'<br>RIB: '+s.rib:''}${s.swift?'<br>SWIFT: '+s.swift:''}`:`${s.bank}<br>SWIFT: ${s.swift}<br>IBAN: ${s.iban}`}</p>
+        <p>${DS.prem&&s.company?esc(s.company)+'<br>':''}${isMa?`${s.bank}${s.rib?'<br>RIB: '+s.rib:''}${s.swift?'<br>SWIFT: '+s.swift:''}`:`${s.bank}<br>SWIFT: ${s.swift}<br>IBAN: ${s.iban}`}${DS.prem&&doc.type==='invoice'?'<br>'+L.reference+': '+esc(doc.number):''}</p>
       </div>
     </div>
   </div>`;
@@ -7627,6 +7788,15 @@ function renderSettings(){
           </select>
           <div style="font-size:11.5px;color:var(--muted);margin-top:5px">${UT('Applies to invoices, quotes, credit notes and statements.')}</div>
         </div>
+        <div class="fg"><label>${UT('Document style')}</label>
+          <select id="s-docstyle" onchange="document.getElementById('s-doccolor-wrap').style.display=this.value==='classic'?'none':''">
+            ${DOC_STYLES.map(([v,l])=>`<option value="${v}" ${(s.docStyle||'classic')===v?'selected':''}>${UT(l)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="fg" id="s-doccolor-wrap" style="${(s.docStyle||'classic')==='classic'?'display:none':''}"><label>${UT('Brand colour')}</label>
+          <div style="display:flex;gap:8px;align-items:center"><input type="color" id="s-doccolor" value="${validHex(s.docColor)||'#053b79'}" style="width:52px;height:38px;padding:2px;cursor:pointer" oninput="document.getElementById('s-doccolor-hex').value=this.value"><input id="s-doccolor-hex" value="${validHex(s.docColor)||'#053b79'}" maxlength="7" style="width:110px;font-family:monospace" oninput="const v=validHex(this.value);if(v)document.getElementById('s-doccolor').value=v"></div>
+        </div>
+        <div class="fg span2" style="margin-top:-6px"><div style="font-size:11.5px;color:var(--muted)">${UT('Per company. Classic is the current Biddly layout. Elegant is a refined classic layout with serif type and fine lines; Corporate and Executive use stronger colour blocks.')}</div></div>
         <div class="fg span2"><label>${UT('Tagline (optional)')}</label>
           <input id="s-tagline" maxlength="80" placeholder="${UT('e.g. Procurement & sourcing consultancy')}" value="${esc(s.tagline||'')}">
           <div style="font-size:11.5px;color:var(--muted);margin-top:5px">${UT('Appears in small type under the logo or company name on documents.')}</div>
@@ -8166,6 +8336,8 @@ function saveSettings(){
     headerStyle:document.getElementById('s-headerstyle')?document.getElementById('s-headerstyle').value:(s.headerStyle||'logo'),
     logoSize:document.getElementById('s-logosize')?document.getElementById('s-logosize').value:(s.logoSize||'std'),
     tagline:document.getElementById('s-tagline')?document.getElementById('s-tagline').value.trim():(s.tagline||''),
+    docStyle:document.getElementById('s-docstyle')?document.getElementById('s-docstyle').value:(s.docStyle||'classic'),
+    docColor:document.getElementById('s-doccolor-hex')?(validHex(document.getElementById('s-doccolor-hex').value)||s.docColor||''):(s.docColor||''),
     company:document.getElementById('s-co').value,
     userName:document.getElementById('s-uname').value,
     address:document.getElementById('s-addr').value,
