@@ -400,7 +400,7 @@ body.role-staff [title="Delete"],body.role-staff [title="Supprimer"],body.role-s
     <a data-view="monthly"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span> <span data-i18n="Monthly Billing">Monthly Billing</span></a>
     <a data-view="settings"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> <span data-i18n="Settings">Settings</span></a>
   </nav>
-  <div style="padding:8px 20px;font-size:10px;color:#64748b;letter-spacing:.3px" data-i18n="build 2026-10-28.2">build 2026-10-28.2</div>
+  <div style="padding:8px 20px;font-size:10px;color:#64748b;letter-spacing:.3px" data-i18n="build 2026-11-29.1">build 2026-10-28.2</div>
   <div class="sb-footer" id="sb-footer"></div>
 </div>
 
@@ -487,8 +487,12 @@ body.role-staff [title="Delete"],body.role-staff [title="Supprimer"],body.role-s
     <div class="form-grid">
       <div class="fg span2"><label data-i18n="Name *">Name *</label><input id="pm-name" placeholder="Consulting Day Rate"></div>
       <div class="fg span2"><label data-i18n="Description">Description</label><textarea id="pm-desc" placeholder="Shown on invoice line..." style="min-height:55px;"></textarea></div>
-      <div class="fg"><label data-i18n="Unit Price">Unit Price</label><input type="number" id="pm-price" placeholder="0.00" min="0" step="any"></div>
-      <div class="fg"><label data-i18n="Currency">Currency</label><select id="pm-cur"><option value="MAD">MAD</option><option value="EUR">EUR</option><option value="USD">USD</option><option value="GBP">GBP</option><option value="AED">AED</option></select></div>
+      <div class="fg"><label data-i18n="Price in EUR">Price in EUR</label><input type="number" id="pm-p-EUR" placeholder="0.00" min="0" step="any"></div>
+      <div class="fg"><label data-i18n="Price in MAD">Price in MAD</label><input type="number" id="pm-p-MAD" placeholder="0.00" min="0" step="any"></div>
+      <div class="fg"><label data-i18n="Price in AED">Price in AED</label><input type="number" id="pm-p-AED" placeholder="0.00" min="0" step="any"></div>
+      <div class="fg" style="display:flex;align-items:flex-end"><button type="button" class="btn btn-outline btn-sm" onclick="fillProductModalFx()" data-i18n="Fill MAD/AED from EUR">Fill MAD/AED from EUR</button></div>
+      <div class="fg"><label data-i18n="Default currency">Default currency</label><select id="pm-cur" onchange="syncPmOtherPrice()"><option value="MAD">MAD</option><option value="EUR">EUR</option><option value="USD">USD</option><option value="GBP">GBP</option><option value="AED">AED</option></select></div>
+      <div class="fg" id="pm-price-wrap" style="display:none"><label data-i18n="Unit Price">Unit Price</label><input type="number" id="pm-price" placeholder="0.00" min="0" step="any"></div>
       <div class="fg"><label data-i18n="VAT %">VAT %</label><input type="number" id="pm-vat" placeholder="20" min="0" max="100" step="any"></div>
       <div class="fg"><label data-i18n="Unit">Unit</label><input id="pm-unit" placeholder="day / hour / piece"></div>
       <div class="fg"><label data-i18n="Category">Category</label><input id="pm-cat" placeholder="Consulting / Software…"></div>
@@ -1638,6 +1642,20 @@ const UI_I18N={
   'Switch off what this company does not use — the menu item disappears for everyone working in this company. Dashboard, Invoices, Clients and Settings are always available. Nothing is deleted: switching a module back on restores all its data.':{fr:"Désactivez ce que cette société n'utilise pas — l'élément de menu disparaît pour tous ceux qui travaillent dans cette société. Tableau de bord, Factures, Clients et Paramètres restent toujours disponibles. Rien n'est supprimé : réactiver un module restaure toutes ses données.",nl:'Schakel uit wat dit bedrijf niet gebruikt — het menu-item verdwijnt voor iedereen die in dit bedrijf werkt. Dashboard, Facturen, Klanten en Instellingen blijven altijd beschikbaar. Er wordt niets verwijderd: een module opnieuw aanzetten brengt alle data terug.'},
   'This setting is stored per company, so a Belgian and a Moroccan entity can each use a different set of modules.':{fr:"Ce réglage est enregistré par société : une entité belge et une entité marocaine peuvent donc utiliser des modules différents.",nl:'Deze instelling wordt per bedrijf bewaard, zodat een Belgische en een Marokkaanse entiteit elk een andere set modules kunnen gebruiken.'},
   '✓ Saved!':{fr:'✓ Enregistré !',nl:'✓ Bewaard!'},
+  'Price in EUR':{fr:'Prix en EUR',nl:'Prijs in EUR'},
+  'Price in MAD':{fr:'Prix en MAD',nl:'Prijs in MAD'},
+  'Price in AED':{fr:'Prix en AED',nl:'Prijs in AED'},
+  'Default currency':{fr:'Devise par défaut',nl:'Standaardmunt'},
+  'Fill MAD/AED from EUR':{fr:'Remplir MAD/AED depuis EUR',nl:'MAD/AED invullen vanuit EUR'},
+  'Fill MAD/AED prices':{fr:'Remplir les prix MAD/AED',nl:'MAD/AED-prijzen invullen'},
+  'Edit Product':{fr:'Modifier le produit',nl:'Product bewerken'},
+  'Exchange rate: 1 EUR = ? MAD':{fr:'Taux de change : 1 EUR = ? MAD',nl:'Wisselkoers: 1 EUR = ? MAD'},
+  'Exchange rate: 1 EUR = ? AED':{fr:'Taux de change : 1 EUR = ? AED',nl:'Wisselkoers: 1 EUR = ? AED'},
+  'Invalid exchange rate.':{fr:'Taux de change invalide.',nl:'Ongeldige wisselkoers.'},
+  'Enter the EUR price first.':{fr:"Saisissez d'abord le prix en EUR.",nl:'Vul eerst de prijs in EUR in.'},
+  'All products with an EUR price already have MAD and AED prices.':{fr:'Tous les produits avec un prix en EUR ont déjà un prix en MAD et en AED.',nl:'Alle producten met een EUR-prijs hebben al een MAD- en AED-prijs.'},
+  'products will get MAD/AED prices calculated from their EUR price and rounded. Existing MAD/AED prices are never overwritten. Continue?':{fr:'produits recevront un prix MAD/AED calculé à partir du prix EUR et arrondi. Les prix MAD/AED existants ne sont jamais écrasés. Continuer ?',nl:'producten krijgen een MAD/AED-prijs, berekend vanuit de EUR-prijs en afgerond. Bestaande MAD/AED-prijzen worden nooit overschreven. Doorgaan?'},
+  'MAD/AED prices added to':{fr:'Prix MAD/AED ajoutés à',nl:'MAD/AED-prijzen toegevoegd aan'},
 };
 
 function UT(s){
@@ -6741,8 +6759,79 @@ function billTime(clientId){
 // ════════════════════════════════════════════════════════════
 // PRODUCTS
 // ════════════════════════════════════════════════════════════
+// Catalogue prices per currency. A product keeps its original price/currency
+// (used by older data and as fallback) plus optional prices{EUR,MAD,AED}.
+const CAT_CURS=['EUR','MAD','AED'];
+function prodPrice(p,cur){
+  if(!p||!cur)return null;
+  const v=p.prices&&Number(p.prices[cur]);
+  if(v>0)return v;
+  if((p.currency||'')===cur&&p.price!=null&&p.price!=='')return Number(p.price)||0;
+  return null;
+}
+function mergeProduct(old,p){
+  const out=Object.assign({},old,p);
+  out.prices=Object.assign({},old.prices||{},p.prices||{});
+  if(old.currency&&old.price>0&&!out.prices[old.currency]&&old.currency!==out.currency)out.prices[old.currency]=old.price;
+  return out;
+}
+function syncPmOtherPrice(){
+  const cur=(document.getElementById('pm-cur')||{}).value;
+  const w=document.getElementById('pm-price-wrap');
+  if(w)w.style.display=CAT_CURS.includes(cur)?'none':'';
+}
+// Rounding for converted prices: whole units, steps of 5 from 1.000, steps of 10 from 10.000
+function fxRound(v){if(v>=10000)return Math.round(v/10)*10;if(v>=1000)return Math.round(v/5)*5;return Math.round(v);}
+const FX_FALLBACK={MAD:10.75,AED:4.25};
+async function getEurRates(){
+  let saved={};try{saved=JSON.parse(localStorage.getItem('biddly_cat_fx')||'{}');}catch(e){}
+  let rates={MAD:saved.MAD||FX_FALLBACK.MAD,AED:saved.AED||FX_FALLBACK.AED},src='';
+  try{
+    const r=await fetch('https://open.er-api.com/v6/latest/EUR');
+    const j=await r.json();
+    if(j&&j.rates&&j.rates.MAD&&j.rates.AED){rates={MAD:j.rates.MAD,AED:j.rates.AED};src='live';}
+  }catch(e){}
+  return {rates,src};
+}
+async function askEurRates(){
+  const {rates}=await getEurRates();
+  const fmt=v=>String(Math.round(v*10000)/10000);
+  const m=prompt(UT('Exchange rate: 1 EUR = ? MAD'),fmt(rates.MAD));if(m===null)return null;
+  const a=prompt(UT('Exchange rate: 1 EUR = ? AED'),fmt(rates.AED));if(a===null)return null;
+  const out={MAD:parseFloat(String(m).replace(',','.')),AED:parseFloat(String(a).replace(',','.'))};
+  if(!(out.MAD>0)||!(out.AED>0)){alert(UT('Invalid exchange rate.'));return null;}
+  try{localStorage.setItem('biddly_cat_fx',JSON.stringify(out));}catch(e){}
+  return out;
+}
+async function fillProductModalFx(){
+  const eur=parseFloat(document.getElementById('pm-p-EUR').value);
+  if(!(eur>0)){alert(UT('Enter the EUR price first.'));return;}
+  const r=await askEurRates();if(!r)return;
+  ['MAD','AED'].forEach(c=>{const el=document.getElementById('pm-p-'+c);if(!(parseFloat(el.value)>0))el.value=fxRound(eur*r[c]);});
+}
+async function fillCatalogFx(){
+  const prods=getProducts();
+  const todo=prods.filter(p=>prodPrice(p,'EUR')>0&&(prodPrice(p,'MAD')==null||prodPrice(p,'AED')==null));
+  if(!todo.length){alert(UT('All products with an EUR price already have MAD and AED prices.'));return;}
+  const r=await askEurRates();if(!r)return;
+  if(!confirm(todo.length+' '+UT('products will get MAD/AED prices calculated from their EUR price and rounded. Existing MAD/AED prices are never overwritten. Continue?')))return;
+  let n=0;
+  const out=prods.map(p=>{
+    const eur=prodPrice(p,'EUR');if(!(eur>0))return p;
+    const prices=Object.assign({},p.prices||{});
+    if(p.currency&&p.price>0&&!prices[p.currency])prices[p.currency]=Number(p.price);
+    let changed=false;
+    ['MAD','AED'].forEach(c=>{if(prodPrice(p,c)==null){prices[c]=fxRound(eur*r[c]);changed=true;}});
+    if(changed)n++;
+    return changed?Object.assign({},p,{prices}):p;
+  });
+  saveProducts(out);
+  if(view==='products')renderProducts();
+  alert(UT('MAD/AED prices added to')+' '+n+' '+UT('products.'));
+}
+
 function renderProducts(){
-  setPage('Products & Services',`<button class="btn btn-primary" onclick="importBiddlyServices()">${UT('Import Biddly Services')}</button> <button class="btn btn-outline" onclick="downloadProductTemplate()">${UT('Download Services CSV')}</button> <button class="btn btn-outline" onclick="openBulkProductsModal()">${UT('Bulk Import')}</button> <button class="btn btn-navy" onclick="openProductModal()">${UT('+ New Product')}</button>`);
+  setPage('Products & Services',`<button class="btn btn-primary" onclick="importBiddlyServices()">${UT('Import Biddly Services')}</button> <button class="btn btn-outline" onclick="downloadProductTemplate()">${UT('Download Services CSV')}</button> <button class="btn btn-outline" onclick="openBulkProductsModal()">${UT('Bulk Import')}</button> <button class="btn btn-outline" onclick="fillCatalogFx()">${UT('Fill MAD/AED prices')}</button> <button class="btn btn-navy" onclick="openProductModal()">${UT('+ New Product')}</button>`);
   const prods=getProducts();
   const s=getSettings();
   document.getElementById('content').innerHTML=`
@@ -6750,14 +6839,14 @@ function renderProducts(){
     <div class="card card-tbl" style="padding:0;">
       ${prods.length===0?`<div class="empty"><div class="eico">${eicoSvg('product')}</div><p>${UT('No products yet.')}</p><button class="btn btn-primary" onclick="importBiddlyServices()">${UT('Import Biddly Services')}</button> <button class="btn btn-outline" onclick="openBulkProductsModal()">${UT('Bulk import products')}</button> <button class="btn btn-navy" onclick="openProductModal()">${UT('Add first product')}</button></div>`:`
       <table id="ptbl">
-        <thead><tr><th>${UT('Name')}</th><th>${UT('Description')}</th><th>${UT('Unit')}</th><th>${UT('Category')}</th><th>${UT('Price')}</th><th>${UT('VAT')}</th><th></th></tr></thead>
+        <thead><tr><th>${UT('Name')}</th><th>${UT('Description')}</th><th>${UT('Unit')}</th><th>${UT('Category')}</th>${CAT_CURS.map(c=>`<th style="text-align:right">${c}</th>`).join('')}<th>${UT('VAT')}</th><th></th></tr></thead>
         <tbody>${prods.map(p=>`
           <tr data-pn="${esc((p.name+' '+(p.category||'')).toLowerCase())}">
             <td class="bold">${p.name}</td>
             <td style="color:var(--muted);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.desc||'—'}</td>
             <td>${p.unit||'—'}</td>
             <td>${p.category?`<span class="pill" style="background:#f1f5f9;color:var(--navy)">${p.category}</span>`:'—'}</td>
-            <td class="bold">${fmtN(p.price,p.currency||s.currency)}</td>
+            ${CAT_CURS.map(c=>{const v=prodPrice(p,c);return `<td class="${v!=null?'bold':''}" style="text-align:right;white-space:nowrap${v==null?';color:var(--muted)':''}">${v!=null?fmtN(v,c):'—'}</td>`;}).join('')}
             <td>${p.vat}%</td>
             <td class="text-right" style="white-space:nowrap">
               <button class="btn btn-ghost btn-xs" onclick="openProductModal('${p.id}')">✏️</button>
@@ -6774,7 +6863,7 @@ function fProds(q){document.querySelectorAll('#ptbl tbody tr').forEach(r=>r.styl
 let _editPid=null;
 function openProductModal(id=null){
   _editPid=id;
-  document.getElementById('pm-title').textContent=id?'Edit Product':'Add Product / Service';
+  document.getElementById('pm-title').textContent=UT(id?'Edit Product':'Add Product / Service');
   const s=getSettings();
   if(id){
     const p=getProducts().find(x=>x.id===id)||{};
@@ -6782,24 +6871,33 @@ function openProductModal(id=null){
     document.getElementById('pm-desc').value=p.desc||'';
     document.getElementById('pm-price').value=p.price||'';
     document.getElementById('pm-cur').value=p.currency||s.currency||'MAD';
+    CAT_CURS.forEach(c=>{const v=prodPrice(p,c);document.getElementById('pm-p-'+c).value=v!=null?v:'';});
     document.getElementById('pm-vat').value=p.vat??s.vat;
     document.getElementById('pm-unit').value=p.unit||'';
     document.getElementById('pm-cat').value=p.category||'';
   }else{
-    ['pm-name','pm-desc','pm-price','pm-unit','pm-cat'].forEach(fid=>document.getElementById(fid).value='');
+    ['pm-name','pm-desc','pm-price','pm-unit','pm-cat','pm-p-EUR','pm-p-MAD','pm-p-AED'].forEach(fid=>document.getElementById(fid).value='');
     document.getElementById('pm-cur').value=s.currency||'MAD';
     document.getElementById('pm-vat').value=0;
   }
+  syncPmOtherPrice();
   openModal('product-modal');
 }
 function saveProduct(){
   const name=document.getElementById('pm-name').value.trim();
   if(!name){alert(UT('Product name is required.'));return;}
   const prods=getProducts();
-  const p={id:_editPid||uid(),name,
+  const cur=document.getElementById('pm-cur').value;
+  const prices={};
+  CAT_CURS.forEach(c=>{const v=parseFloat(document.getElementById('pm-p-'+c).value);if(v>0)prices[c]=v;});
+  const basePrice=CAT_CURS.includes(cur)?(prices[cur]||0):(parseFloat(document.getElementById('pm-price').value)||0);
+  if(basePrice>0)prices[cur]=basePrice;
+  const old=_editPid?(prods.find(x=>x.id===_editPid)||{}):{};
+  const p={...old,id:_editPid||uid(),name,
     desc:document.getElementById('pm-desc').value,
-    price:parseFloat(document.getElementById('pm-price').value)||0,
-    currency:document.getElementById('pm-cur').value,
+    price:basePrice,
+    currency:cur,
+    prices,
     vat:parseFloat(document.getElementById('pm-vat').value)||0,
     unit:document.getElementById('pm-unit').value,
     category:document.getElementById('pm-cat').value,
@@ -6821,7 +6919,7 @@ function importBiddlyServices(){
     p.vat=0;
     const key=(p.name+'|'+(p.category||'')).trim().toLowerCase();
     const i=prods.findIndex(x=>((x.name||'')+'|'+(x.category||'')).trim().toLowerCase()===key);
-    if(i>-1){p.id=prods[i].id;prods[i]=Object.assign({},prods[i],p);updated++;}
+    if(i>-1){p.id=prods[i].id;prods[i]=mergeProduct(prods[i],p);updated++;}
     else{prods.push(p);added++;}
   });
   saveProducts(prods);
@@ -6972,9 +7070,9 @@ function parseBulkProducts(raw){
   if(!lines.length)return {items:[],errors:[]};
   const delim=bulkDelimiter(lines[0]);
   const first=splitBulkLine(lines[0],delim).map(x=>x.toLowerCase().replace(/\s+/g,''));
-  const aliases={name:['name','naam','product','service'],desc:['description','desc','omschrijving','beschrijving'],unit:['unit','eenheid'],category:['category','categorie'],price:['price','unitprice','prijs','tarief'],vat:['vat','btw','tax'],currency:['currency','valuta','munt']};
+  const aliases={name:['name','naam','product','service'],desc:['description','desc','omschrijving','beschrijving'],unit:['unit','eenheid'],category:['category','categorie'],price:['price','unitprice','prijs','tarief'],vat:['vat','btw','tax'],currency:['currency','valuta','munt'],price_eur:['price_eur','priceeur','prijs_eur','eur'],price_mad:['price_mad','pricemad','prijs_mad','mad'],price_aed:['price_aed','priceaed','prijs_aed','aed']};
   const hasHeader=Object.values(aliases).flat().some(a=>first.includes(a));
-  const map={name:0,desc:1,unit:2,category:3,price:4,vat:5,currency:6};
+  const map={name:0,desc:1,unit:2,category:3,price:4,vat:5,currency:6,price_eur:-1,price_mad:-1,price_aed:-1};
   if(hasHeader){
     Object.keys(aliases).forEach(k=>{const idx=first.findIndex(h=>aliases[k].includes(h));if(idx>-1)map[k]=idx;});
   }
@@ -6995,6 +7093,11 @@ function parseBulkProducts(raw){
       vat:bulkNum(cols[map.vat],Number(s.vat)||0),
       currency:(cols[map.currency]||s.currency||'EUR').trim().toUpperCase(),
     };
+    const prices={};
+    CAT_CURS.forEach(c=>{const k='price_'+c.toLowerCase();if(map[k]>-1){const v=bulkNum(cols[map[k]],0);if(v>0)prices[c]=v;}});
+    if(item.price>0)prices[item.currency]=item.price;
+    else if(prices[item.currency])item.price=prices[item.currency];
+    item.prices=prices;
     items.push(item);
   });
   return {items,errors};
@@ -7015,7 +7118,7 @@ function importBulkProducts(){
   items.forEach(p=>{
     const key=(p.name+'|'+(p.category||'')).trim().toLowerCase();
     const i=update?prods.findIndex(x=>((x.name||'')+'|'+(x.category||'')).trim().toLowerCase()===key):-1;
-    if(i>-1){p.id=prods[i].id;prods[i]=Object.assign({},prods[i],p);updated++;}
+    if(i>-1){p.id=prods[i].id;prods[i]=mergeProduct(prods[i],p);updated++;}
     else{prods.push(p);added++;}
   });
   saveProducts(prods);
@@ -7036,7 +7139,9 @@ function renderPicker(q){
     <div style="margin-bottom:14px">
       <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);padding:4px 0 6px">${cat}</div>
       ${prods.filter(p=>(p.category||'Other')===cat).map(p=>{
-        const pCur=p.currency||s.currency;
+        const own=prodPrice(p,invCur);
+        const pCur=own!=null?invCur:(p.currency||s.currency);
+        const shownPrice=own!=null?own:p.price;
         const diffCur=pCur!==invCur;
         return `
         <div onclick="addFromCatalog('${p.id}')" style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:9px;cursor:pointer;border:1.5px solid ${diffCur?'#f59e0b':'var(--border)'};margin-bottom:6px;transition:all .15s" onmouseover="this.style.borderColor='var(--green)';this.style.background='var(--green-light)'" onmouseout="this.style.borderColor='${diffCur?'#f59e0b':'var(--border)'}';this.style.background='#fff'">
@@ -7046,7 +7151,7 @@ function renderPicker(q){
             ${diffCur?`<div style="font-size:10px;color:#d97706;margin-top:3px;font-weight:600;">${UT('⚠ Will switch invoice to')} ${pCur}</div>`:''}
           </div>
           <div style="text-align:right;flex-shrink:0;margin-left:16px">
-            <div style="font-weight:700;color:var(--navy)">${fmtN(p.price,pCur)}</div>
+            <div style="font-weight:700;color:var(--navy)">${fmtN(shownPrice,pCur)}</div>
             <div style="font-size:11px;color:var(--muted)">VAT ${p.vat}%</div>
           </div>
         </div>`;}).join('')}
@@ -7055,11 +7160,18 @@ function renderPicker(q){
 function addFromCatalog(id){
   const p=getProducts().find(x=>x.id===id);if(!p)return;
   const s=getSettings();
-  const pCur=p.currency||s.currency;
-  // Switch invoice currency to match product
   const curSel=document.getElementById('f-cur');
-  if(curSel&&curSel.value!==pCur){curSel.value=pCur;calcTotals();}
-  lineItems.push({id:uid(),desc:p.name+(p.desc?' — '+p.desc:''),unit:p.unit||'',qty:1,price:p.price,disc:0,vat:p.vat});
+  const invCur=curSel?curSel.value:s.currency;
+  // Use the product's own price in the invoice currency when it has one
+  const own=prodPrice(p,invCur);
+  let price=own;
+  if(own==null){
+    // No price in this currency: switch invoice currency to match product (previous behaviour)
+    const pCur=p.currency||s.currency;
+    if(curSel&&curSel.value!==pCur){curSel.value=pCur;calcTotals();}
+    price=p.price;
+  }
+  lineItems.push({id:uid(),desc:p.name+(p.desc?' — '+p.desc:''),unit:p.unit||'',qty:1,price:price,disc:0,vat:p.vat});
   renderItems();closeModal('picker-modal');
 }
 
