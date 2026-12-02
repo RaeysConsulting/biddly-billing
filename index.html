@@ -5421,7 +5421,9 @@ async function sendDocEmailFromModal(id,mode='document'){
     if(sizeMb>5.5){
       throw new Error(UT('The message is too large to send')+' ('+sizeMb.toFixed(1)+' MB). '+UT('Uncheck some attachments or compress the PDF.'));
     }
-    const resp=await fetch('/.netlify/functions/send-email',{method:'POST',headers:{'Content-Type':'application/json'},body:payload});
+    const _sb=Cloud.getSb(); const _ses=_sb?(await _sb.auth.getSession()).data.session:null;
+    if(!_ses) throw new Error(UT('You must be signed in to send e-mails. Sign in again and retry.'));
+    const resp=await fetch('/.netlify/functions/send-email',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+_ses.access_token},body:payload});
     const raw=await resp.text();
     let data={};
     try{ data=JSON.parse(raw); }catch(e){ data={}; }
